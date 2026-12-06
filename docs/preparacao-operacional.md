@@ -40,13 +40,23 @@ Estas são **propostas de revisão**, não alterações SQL executadas ou autori
 
 ### Recuperação
 
-1. Abrir o projecto correcto no painel Neon e confirmar o branch/endpoint da base `neondb` usada pela ligação associada.
-2. Consultar as opções de recuperação disponíveis nesse projecto e plano. Registar janela de retenção e datas recuperáveis; não assumir que existem por defeito.
-3. Confirmar ou criar um branch de segurança usando as opções disponíveis no painel, verificando custos antes de activar opções pagas.
-4. Num ambiente isolado aprovado, exercitar o procedimento de reposição e confirmar por leitura que um registo de teste volta ao estado esperado. Não fazer este teste sobre registos de produção nem exportar sessões ou palavras-passe para chat.
-5. Enviar apenas identificação do branch de segurança, data do teste e resultado. **Não enviar ligação PostgreSQL, palavras-passe ou tokens.**
+**Verificação solicitada em 06-12-2026:** a ligação gerida continua associada ao projecto. O conector disponível permite consultas SQL, mas não consulta a API de gestão Neon; portanto, não consigo listar branches, datas de criação, retenção nem configuração de recuperação por esta via. Não há evidência para afirmar que exista ou que não exista um branch de segurança, nem para confirmar um backup, um ponto recuperável ou a janela activa. Não pedi nem li credenciais, não consultei a API de gestão e não alterei a base.
 
-O conector SQL não gere branches, retenção ou recuperação. Enquanto não houver prova do teste, a recuperação continua não validada e a alteração da base fica interrompida.
+**Procedimento seguro no painel, sem restaurar nem modificar a base actual:**
+
+1. Abrir o projecto Neon que corresponde à ligação `neondb`; confirmar visualmente o projecto, branch principal, endpoint e base antes de qualquer acção. Não inferir o nome do branch a partir da ligação SQL.
+2. Na página **Branches**, registar os branches existentes, o identificador/nome, o parent e a data de criação. Não eliminar, reiniciar ou restaurar nenhum branch.
+3. Em **Settings → Postgres**, abrir a configuração **History window** e registar o valor actualmente configurado e o intervalo recuperável indicado. A retenção varia por plano e pode ter custo; não a aumentar sem avaliar o custo e obter autorização.
+4. Antes de alteração futura, criar um branch separado a partir do branch principal e do estado actual (não de um ponto histórico), atribuindo-lhe um nome identificável, por exemplo `protind-pre-migracao-2026-12-06`. Confirmar na lista de branches a data, o parent e o estado. Verificar custos/limites apresentados antes de confirmar a criação.
+5. Manter esse branch sem escritas de teste. Uma branch Neon é um clone isolado copy-on-write, não prova, por si só, que o procedimento PITR foi testado, e não substitui uma cópia independente contra perda do projecto.
+6. Para comprovar PITR, primeiro acordar um teste num branch descartável/isolado e confirmar no painel que o procedimento atinge apenas esse branch; nunca escolher **Restore from history** no branch principal de produção. A restauração substitui a linha temporal do branch alvo, embora o Neon crie um branch de segurança após a restauração. Não executar esse teste sem autorização específica.
+7. Partilhar apenas os nomes/IDs dos branches, datas, valor da janela de histórico e resultado do teste isolado. **Não enviar ligação PostgreSQL, palavras-passe, tokens ou dados de utilizadores.**
+
+Documentação pública consultada: [Branches](https://neon.com/docs/introduction/branching), [Instant restore](https://neon.com/docs/postgres/backup-restore/branch-restore) e [History window](https://neon.com/docs/postgres/backup-restore/history-window). O Neon descreve branches como clones isolados copy-on-write; PITR depende do histórico retido. O fluxo **Restore from history** substitui a linha temporal do branch alvo, pelo que a consulta deve permanecer apenas de leitura até haver branch isolado e aprovação.
+
+Um branch dentro do mesmo projecto ajuda a isolar uma migração, mas não é uma cópia independente contra perda do projecto inteiro. Se essa protecção for necessária, avaliar separadamente uma exportação encriptada para armazenamento controlado; não guardar exportações, sessões ou credenciais no código, chat ou computador partilhado. Nenhum backup foi criado nesta etapa.
+
+Enquanto não houver confirmação no painel e prova de recuperação isolada, a recuperação continua **não comprovada** e qualquer alteração estrutural fica interrompida.
 
 ### Conta operacional mínima
 
@@ -69,4 +79,4 @@ Não foram criadas contas, concedidos privilégios ou pedidos segredos nesta eta
 | IA | Fontes, datas, versão, distinção observado/estimativa/previsão/recomendação e revisão humana; nenhum serviço pago activado. |
 | Publicação | Não automática: recuperação real, acessos, dados, operações e testes verificados, seguidos de aprovação expressa. |
 
-Nenhuma etapa externa está concluída apenas por ter um contrato de entrada ou uma página demonstrativa. A próxima intervenção indispensável é confirmar a recuperação no painel Neon; até lá, leituras reais e escritas permanecem desactivadas.
+Nenhuma etapa externa está concluída apenas por ter um contrato de entrada ou uma página demonstrativa. A próxima intervenção indispensável é verificar no painel Neon os branches existentes e a History window e, antes de uma futura migração, criar e confirmar um branch separado no estado actual; até haver recuperação comprovada, leituras reais e escritas permanecem desactivadas.

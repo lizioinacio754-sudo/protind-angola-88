@@ -1,11 +1,14 @@
 # PROTIND — preparação do backend
 
-## Preparação operacional — documento de 17-11-2026
-- [ ] Verificar acesso a listagem de branches, backups e recuperação Neon sem credenciais; se indisponível, documentar limite e procedimento seguro solicitado em 19-11-2026.
+## Retoma operacional — 06-12-2026
+- [x] Confirmar que a ligação Neon continua associada ao projecto.
+- [ ] Verificar no painel Neon branches, datas e History window; a API de gestão não está acessível pelo conector SQL, por isso o estado e a existência de branches/recuperação continuam desconhecidos. Instruções seguras em docs/preparacao-operacional.md.
+- [ ] Antes de futura migração, criar branch isolado no estado actual e verificar identificador/data; testar PITR apenas num branch descartável, com autorização própria.
 - [x] Preparar contratos de entrada de ocorrências e projectos com testes, sem RPCs de escrita nem alteração das páginas: 26 novos testes e 87 anteriores passaram (113 total).
 - [x] Documentar divergências do SQL e procedimento manual de recuperação/acesso mínimo em docs/preparacao-operacional.md; nenhuma alteração SQL executada.
 - [ ] Rever migração versionada e campos divergentes para aprovação; depende de confirmação da recuperação e matriz de acesso antes de execução.
 - [ ] Confirmar recuperação testada, conta sem BYPASSRLS, configuração pública Neon Auth e administrador inicial; aguarda intervenção do responsável.
+- [ ] Confirmar necessidade de dados pessoais de perfil antes de iniciar autenticação; pergunta enviada, sem criação de contas ou esquema.
 
 ## Auditoria e continuidade — 17-11-2026
 - [x] Auditar páginas, interacções, testes, ligação Neon, metadados e protecção local; relatório em docs/auditoria-2026-11-17.md: 87 testes passaram, seis páginas e pesquisa/formulário/menu verificados nos dois tamanhos; esquema protind ausente.
