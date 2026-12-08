@@ -1,5 +1,10 @@
 # PROTIND — preparação do backend
 
+## Autenticação e perfis — 06-12-2026
+- [x] Confirmar requisitos de perfil: sim; dados pessoais mínimos e papéis separados, incluindo sete papéis pretendidos.
+- [x] Inspeccionar apenas metadados Neon: nove tabelas `neon_auth`, campos básicos de identidade existentes, configuração de autenticação presente; aplicação sem SDK/fluxo de login e esquema `protind` ausente.
+- [ ] Implementar autenticação, perfil, permissões e testes integrados — aguarda confirmação de recuperação no Neon e avaliação do acesso operacional; a ligação actual usa `neondb_owner` com BYPASSRLS e não pode ser credencial normal da aplicação.
+
 ## Retoma operacional — 06-12-2026
 - [x] Confirmar que a ligação Neon continua associada ao projecto.
 - [ ] Verificar no painel Neon branches, datas e History window; a API de gestão não está acessível pelo conector SQL, por isso o estado e a existência de branches/recuperação continuam desconhecidos. Instruções seguras em docs/preparacao-operacional.md.
@@ -8,7 +13,7 @@
 - [x] Documentar divergências do SQL e procedimento manual de recuperação/acesso mínimo em docs/preparacao-operacional.md; nenhuma alteração SQL executada.
 - [ ] Rever migração versionada e campos divergentes para aprovação; depende de confirmação da recuperação e matriz de acesso antes de execução.
 - [ ] Confirmar recuperação testada, conta sem BYPASSRLS, configuração pública Neon Auth e administrador inicial; aguarda intervenção do responsável.
-- [ ] Confirmar necessidade de dados pessoais de perfil antes de iniciar autenticação; pergunta enviada, sem criação de contas ou esquema.
+- [x] Confirmar necessidade de dados pessoais de perfil antes de iniciar autenticação; utilizador confirmou os campos e a separação obrigatória de papéis.
 
 ## Auditoria e continuidade — 17-11-2026
 - [x] Auditar páginas, interacções, testes, ligação Neon, metadados e protecção local; relatório em docs/auditoria-2026-11-17.md: 87 testes passaram, seis páginas e pesquisa/formulário/menu verificados nos dois tamanhos; esquema protind ausente.
