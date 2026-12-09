@@ -3,7 +3,8 @@
 ## Autenticação e perfis — 06-12-2026
 - [x] Confirmar requisitos de perfil: sim; dados pessoais mínimos e papéis separados, incluindo sete papéis pretendidos.
 - [x] Inspeccionar apenas metadados Neon: nove tabelas `neon_auth`, campos básicos de identidade existentes, configuração de autenticação presente; aplicação sem SDK/fluxo de login e esquema `protind` ausente.
-- [ ] Implementar autenticação, perfil, permissões e testes integrados — aguarda confirmação de recuperação no Neon e avaliação do acesso operacional; a ligação actual usa `neondb_owner` com BYPASSRLS e não pode ser credencial normal da aplicação.
+- [ ] Confirmar recuperação ou branch seguro no painel Neon — ainda não confirmado pelo responsável; manter qualquer migração suspensa.
+- [ ] Implementar autenticação, perfil, permissões e testes integrados — depende da recuperação verificada e de acesso operacional adequado; a ligação actual usa `neondb_owner` com BYPASSRLS e não pode ser credencial normal da aplicação.
 
 ## Retoma operacional — 06-12-2026
 - [x] Confirmar que a ligação Neon continua associada ao projecto.
