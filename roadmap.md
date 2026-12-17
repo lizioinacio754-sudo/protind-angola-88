@@ -5,6 +5,8 @@
 - [x] Inspeccionar apenas metadados Neon: nove tabelas `neon_auth`, campos básicos de identidade existentes, configuração de autenticação presente; aplicação sem SDK/fluxo de login e esquema `protind` ausente.
 - [ ] Confirmar recuperação ou branch seguro no painel Neon — ainda não confirmado pelo responsável; manter qualquer migração suspensa.
 - [ ] Implementar autenticação, perfil, permissões e testes integrados — depende da recuperação verificada e de acesso operacional adequado; a ligação actual usa `neondb_owner` com BYPASSRLS e não pode ser credencial normal da aplicação.
+- [x] Preparar contratos de perfil editáveis e os sete papéis inactivos, sem conceder acesso ou ligar persistência; 25 testes específicos passaram.
+- [x] Documentar os limites observados e a sequência segura em `docs/autenticacao-perfis-estado.md`; nenhuma conta, configuração Auth, consulta de dados pessoais ou alteração Neon foi feita.
 
 ## Retoma operacional — 06-12-2026
 - [x] Confirmar que a ligação Neon continua associada ao projecto.
